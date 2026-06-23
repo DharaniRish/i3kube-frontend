@@ -34,6 +34,13 @@ app.use(express.urlencoded({ extended: true }))
 app.use(cookieParser())
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')))
 
+app.get('/', (_request, response) => {
+  response.status(200).json({
+    success: true,
+    message: 'I3CUBE Backend API Running 🚀',
+  })
+})
+
 app.get('/api/health', (_request, response) => {
   response.json({
     status: 'ok',
